@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
-import { PostCallback } from "./App"
+import { resetPost } from "./redux/postSlice"
 import Post from "./Post"
+import { useDispatch } from "react-redux"
 
 type Comment = {
     id: number,
@@ -8,12 +9,12 @@ type Comment = {
 }
 
 type DetailProps = {
-    post: Post,
-    onClose: () => void
+    post: Post
 }
 
-function Details({ post, onClose }: DetailProps) {
+function Details({ post }: DetailProps) {
     const [ comments, setComments ] = useState([] as Comment[])
+    const dispatch = useDispatch()
 
     useEffect(() => {
         fetch(`https://jsonplaceholder.typicode.com/posts/${post.id}/comments`).then(r => {
@@ -22,7 +23,7 @@ function Details({ post, onClose }: DetailProps) {
     }, [])
 
     return <>
-        <button onClick={onClose}>Close</button>
+        <button onClick={() => dispatch(resetPost())}>Close</button>
 
         <h1>{post.title}</h1>
         <p>{post.body}</p>

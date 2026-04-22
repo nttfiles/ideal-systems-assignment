@@ -1,17 +1,16 @@
-import React, { useState } from "react"
+import React from "react"
 import List from "./List"
-import Post from "./Post"
 import Details from "./Details"
-
-export type PostCallback = (post: Post | null) => void
+import { useSelector } from "react-redux"
+import { ReduxState } from "./redux/store"
 
 function App() {
-    const [ selected, setSelected ] = useState(null as Post | null)
+    const selected = useSelector((state: ReduxState) => state.post.value)
 
     if (selected !== null) {
-        return <Details post={selected} onClose={() => setSelected(null)}/>
+        return <Details post={selected}/>
     } else {
-        return <List onSelect={setSelected}/>
+        return <List/>
     }
 }
 
